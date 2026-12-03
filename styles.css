@@ -17,3 +17,13 @@ h1 { font-size: 1.7rem; font-weight: normal; margin: 0 0 0.35rem; }
 h2 { font-size: 1.15rem; font-weight: normal; margin: 1.75rem 0 0.5rem; }
 footer { padding: 1rem 1.25rem 2rem; color: #4a453c; border-top: 1px solid #d9d2c5; }
 footer a { color: #1a1a1a; margin-right: 1rem; }
+
+.button {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+}
