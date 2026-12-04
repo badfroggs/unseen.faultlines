@@ -3,7 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
   <title>UF Uploader — TikTok login</title>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      window.__ufLogin = {
+        ok: params.has("code"),
+        error: params.get("error") || "",
+        errorDescription: params.get("error_description") || ""
+      };
+      if ((params.has("code") || params.has("error") || params.has("state")) &&
+          window.history && window.history.replaceState) {
+        window.history.replaceState(null, document.title, window.location.pathname);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,28 +32,22 @@
   </header>
   <main>
     <p id="message">This page is the TikTok Login Kit redirect for UF Uploader. It is waiting for an authorization response from TikTok.</p>
-    <p id="detail" hidden></p>
   </main>
   <script>
     (function () {
-      var params = new URLSearchParams(window.location.search);
+      var login = window.__ufLogin || {};
       var heading = document.getElementById("heading");
       var message = document.getElementById("message");
-      var detail = document.getElementById("detail");
-      var error = params.get("error");
-      var code = params.get("code");
-      if (error) {
+      if (login.error) {
         heading.textContent = "Authorization did not complete";
-        message.textContent = "TikTok returned an error: " + error +
-          (params.get("error_description") ? " — " + params.get("error_description") : "") +
+        message.textContent = "TikTok returned an error: " + login.error +
+          (login.errorDescription ? " — " + login.errorDescription : "") +
           ". You can close this window and try again.";
         return;
       }
-      if (code) {
+      if (login.ok) {
         heading.textContent = "Connected to TikTok";
-        message.textContent = "UF Uploader received the authorization code. Copy it now if you need it for the token exchange, then you can close this window.";
-        detail.hidden = false;
-        detail.textContent = "code=" + code + (params.get("state") ? "  state=" + params.get("state") : "");
+        message.textContent = "UF Uploader finished the TikTok login. You can close this window.";
       }
     })();
   </script>
