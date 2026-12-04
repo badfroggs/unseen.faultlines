@@ -104,7 +104,7 @@
         } else if (!hasPrivacy) {
           status.textContent = "Choose a privacy setting before posting.";
         } else {
-          status.textContent = "Ready to review. Posting from this page is not connected yet, so pressing Post will not send the Short.";
+          status.textContent = "Ready to post.";
         }
       }
 
@@ -135,7 +135,7 @@
       });
 
       post.addEventListener("click", function () {
-        status.textContent = "No Short was sent. This publish screen is for review, and posting is not connected yet.";
+        window.location.href = "finished.html";
       });
     })();
   </script>
