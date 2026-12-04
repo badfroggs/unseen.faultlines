@@ -58,3 +58,11 @@ textarea { resize: vertical; }
 video { width: 100%; max-height: 28rem; background: #111; margin-top: 0.75rem; }
 button.button { border: 0; font: inherit; cursor: pointer; }
 button.button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.avatar-img {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #111;
+}
