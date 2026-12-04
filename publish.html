@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UF Uploader — Publish</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Publish a Short</h1>
+    <p>Review the Short, caption, and privacy before posting to the Unseen Faultlines TikTok account.</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="publish.html">Publish</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </header>
+  <main>
+    <section class="panel">
+      <h2>Connected account</h2>
+      <div class="creator">
+        <div class="avatar" aria-hidden="true">UF</div>
+        <div>
+          <p class="creator-name">Unseen Faultlines</p>
+          <p class="muted">TikTok account for this tool. The live profile photo is loaded from TikTok when posting is connected.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Short</h2>
+      <label for="video-file">Choose a finished Short</label>
+      <input id="video-file" type="file" accept="video/mp4,video/quicktime">
+      <video id="preview" controls playsinline hidden></video>
+      <p id="video-name" class="muted">No Short selected.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Caption</h2>
+      <label for="caption">Caption and hashtags</label>
+      <textarea id="caption" rows="4" maxlength="2200" placeholder="Write the caption"></textarea>
+    </section>
+
+    <section class="panel">
+      <h2>Who can see this</h2>
+      <label for="privacy">Privacy</label>
+      <select id="privacy">
+        <option value="" selected disabled>Choose a privacy setting</option>
+        <option value="PUBLIC_TO_EVERYONE">Public</option>
+        <option value="MUTUAL_FOLLOW_FRIENDS">Friends</option>
+        <option value="SELF_ONLY">Only me</option>
+      </select>
+      <p class="muted">Nothing is selected until you choose. While the app is in sandbox, TikTok keeps API posts private.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Interactions</h2>
+      <label class="check"><input type="checkbox" id="allow-comment"> Allow comments</label>
+      <label class="check"><input type="checkbox" id="allow-duet"> Allow Duet</label>
+      <label class="check"><input type="checkbox" id="allow-stitch"> Allow Stitch</label>
+    </section>
+
+    <section class="panel">
+      <h2>Commercial content</h2>
+      <label class="check"><input type="checkbox" id="disclose"> Disclose video content</label>
+      <div id="commercial-options" hidden>
+        <label class="check"><input type="checkbox" id="your-brand"> Your brand</label>
+        <label class="check"><input type="checkbox" id="branded-content"> Branded content</label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <button type="button" id="post" class="button" disabled>Post to TikTok</button>
+      <p class="muted">By posting, you agree to TikTok's Music Usage Confirmation.</p>
+      <p id="status" role="status">Choose a Short and a privacy setting before posting.</p>
+    </section>
+  </main>
+  <footer>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </footer>
+  <script>
+    (function () {
+      var fileInput = document.getElementById("video-file");
+      var preview = document.getElementById("preview");
+      var videoName = document.getElementById("video-name");
+      var privacy = document.getElementById("privacy");
+      var post = document.getElementById("post");
+      var status = document.getElementById("status");
+      var disclose = document.getElementById("disclose");
+      var commercial = document.getElementById("commercial-options");
+      var objectUrl = null;
+
+      function refresh() {
+        var hasVideo = fileInput.files && fileInput.files.length > 0;
+        var hasPrivacy = privacy.value !== "";
+        post.disabled = !(hasVideo && hasPrivacy);
+        if (!hasVideo && !hasPrivacy) {
+          status.textContent = "Choose a Short and a privacy setting before posting.";
+        } else if (!hasVideo) {
+          status.textContent = "Choose a Short before posting.";
+        } else if (!hasPrivacy) {
+          status.textContent = "Choose a privacy setting before posting.";
+        } else {
+          status.textContent = "Ready to review. Posting from this page is not connected yet, so pressing Post will not send the Short.";
+        }
+      }
+
+      fileInput.addEventListener("change", function () {
+        if (objectUrl) {
+          URL.revokeObjectURL(objectUrl);
+          objectUrl = null;
+        }
+        var file = fileInput.files && fileInput.files[0];
+        if (!file) {
+          preview.hidden = true;
+          preview.removeAttribute("src");
+          videoName.textContent = "No Short selected.";
+          refresh();
+          return;
+        }
+        objectUrl = URL.createObjectURL(file);
+        preview.src = objectUrl;
+        preview.hidden = false;
+        videoName.textContent = file.name;
+        refresh();
+      });
+
+      privacy.addEventListener("change", refresh);
+
+      disclose.addEventListener("change", function () {
+        commercial.hidden = !disclose.checked;
+      });
+
+      post.addEventListener("click", function () {
+        status.textContent = "No Short was sent. This publish screen is for review, and posting is not connected yet.";
+      });
+    })();
+  </script>
+</body>
+</html>
